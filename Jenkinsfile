@@ -1,6 +1,15 @@
 pipeline {
-    agent any
+    agent any  // Run on any agent/node
     
+    // we can define variables available throughout the pipeline using environment {}
+    // stages are a group of many stage - each stage is a logical division of work. (Build, Test, Deploy)
+    // steps contains the actual commands or actions to execute.
+
+    // we can set custom variables with parameters {} and call by params.name.
+    // Useful Built-in variables: env and currentBuild
+    // env.BUILD_NUMBER, env.BRANCH_NAME(git branch name), env.WORKSPACE(path to the workspace)
+    // currentBUILD.result(SUCCESS, FAILURE), currentBUILD.displayName(Build display name)
+
     stages {
         stage('Checkout') {
             steps {
@@ -64,6 +73,8 @@ pipeline {
         }
     }
     
+    // We can also use 'always' and 'cleanup' 
+    // 'always' runs regardless fo the status and 'cleanup' executes at the end of tasks.
     post {
         success {
             echo 'Pipeline completed successfully!'
