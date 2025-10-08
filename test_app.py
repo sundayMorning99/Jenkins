@@ -26,7 +26,7 @@ def test_add_valid(client):
     data = response.get_json()
     assert data["result"] == 8.0
 
-def test_add_invalid(clinet):
+def test_add_invalid(client):
     response = client.get('/add?a=launchcode&b=3')
     assert response.status_code == 400
     data = response.get_json()
